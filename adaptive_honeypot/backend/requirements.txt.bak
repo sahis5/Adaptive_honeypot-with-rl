@@ -1,0 +1,10 @@
+Flask
+gunicorn
+redis
+python-dotenv
+prometheus-client
+numpy
+scikit-learn
+joblib
+xgboost
+requests

@@ -1,0 +1,21 @@
+  backend:
+    build: ./backend
+    image: adaptive_honeypot-backend:latest
+    container_name: adaptive_honeypot-backend-1
+    environment:
+      - ADMIN_TOKEN=${ADMIN_TOKEN}
+      - REDIS_URL=${REDIS_URL}
+      - AH_PG_DSN=postgresql://ah_user:ah_password@ah_postgres_dev:5432/ah_db
+      - AH_APPEND_CSV=/app/backend/data/cicids_append.csv
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app/backend:ro
+      - ./backend/ml_model:/home/appuser/.config/AdaptiveHoneypot/models
+      - ./backend/logs:/app/backend/logs
+      - ./data:/data
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - ah_net

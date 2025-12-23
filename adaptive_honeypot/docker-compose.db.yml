@@ -1,0 +1,18 @@
+version: "3.8"
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: ah_postgres_dev
+    environment:
+      POSTGRES_USER: ah_user
+      POSTGRES_PASSWORD: ah_password
+      POSTGRES_DB: ah_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "ah_user"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
